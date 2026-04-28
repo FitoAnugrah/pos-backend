@@ -23,6 +23,7 @@ class AuthController extends Controller
             'email'    => $request->email,
             'password' => Hash::make($request->password),
             'role'     => 'admin', // default to admin for new stores
+            'phone'    => $request->phone ?? null,
         ]);
 
         $token = $user->createToken('pos-token')->plainTextToken;
@@ -34,6 +35,7 @@ class AuthController extends Controller
                 'id'         => $user->id,
                 'name'       => $user->name,
                 'email'      => $user->email,
+                'phone'      => $user->phone,
                 'role'       => $user->role,
                 'avatar_url' => $user->avatar_url,
             ],
@@ -64,6 +66,7 @@ class AuthController extends Controller
                 'id'         => $user->id,
                 'name'       => $user->name,
                 'email'      => $user->email,
+                'phone'      => $user->phone,
                 'role'       => $user->role,
                 'avatar_url' => $user->avatar_url,
             ],
@@ -83,8 +86,36 @@ class AuthController extends Controller
             'id'         => $user->id,
             'name'       => $user->name,
             'email'      => $user->email,
+            'phone'      => $user->phone,
             'role'       => $user->role,
             'avatar_url' => $user->avatar_url,
+        ]);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+        
+        $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'phone' => 'nullable|string|max:20',
+        ]);
+
+        if ($request->has('name')) $user->name = $request->name;
+        if ($request->has('phone')) $user->phone = $request->phone;
+        
+        $user->save();
+
+        return response()->json([
+            'message' => 'Profile updated.',
+            'user' => [
+                'id'         => $user->id,
+                'name'       => $user->name,
+                'email'      => $user->email,
+                'phone'      => $user->phone,
+                'role'       => $user->role,
+                'avatar_url' => $user->avatar_url,
+            ]
         ]);
     }
 }

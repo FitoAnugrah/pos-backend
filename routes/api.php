@@ -25,6 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Auth
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/me',      [AuthController::class, 'me']);
+    Route::put('/auth/me',      [AuthController::class, 'updateProfile']);
 
     // Settings
     Route::get('/settings', [SettingsController::class, 'index']);
